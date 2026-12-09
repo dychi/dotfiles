@@ -190,11 +190,18 @@ peco 起動中はそのウィンドウが peco の UI になります。
 - 検索文字を入力 → `Enter` で確定
 - `Esc` または `Ctrl-C` でキャンセル
 
-何も表示されない場合は、後述の Q4（履歴ファイルが空）を確認してください。
+何も表示されない場合は、後述の Q4（一覧が空）を確認してください。
 
 ### Q4. 履歴が空 or 過去のコマンドが出てこない
 
-履歴ファイルが設定されていない可能性があります。
+peco の一覧が空のときは、まず `tac` を疑ってください。macOS には標準の `tac` がないため、`history -n 1 | tac | ...` と書くと peco に何も渡りません。このリポジトリでは `tail -r` を使っています。
+
+```sh
+history -n 1 | tail -r | head -3
+# → 直近のコマンドが表示されれば OK
+```
+
+それでも出ない場合は、履歴ファイルが設定されていない可能性があります。
 
 ```sh
 echo $HISTFILE
@@ -252,7 +259,7 @@ ls $DOTFILES_PATH/zsh/functions.zsh
 
 ```sh
 function fzf-history-selection() {
-  BUFFER=$(history -n 1 | tac | awk '!a[$0]++' | fzf)
+  BUFFER=$(history -n 1 | tail -r | awk '!a[$0]++' | fzf)
   CURSOR=$#BUFFER
   zle reset-prompt
 }
