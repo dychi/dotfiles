@@ -12,6 +12,7 @@ export EDITOR=/usr/bin/vim
 ## バックグラウンドジョブが終了したらすぐに知らせる。
 # setopt no_tify
 
+export HISTFILE=~/.zsh_history
 # メモリに保存される履歴の件数
 export HISTSIZE=1000
 # 履歴ファイルに保存される履歴の件数
@@ -87,21 +88,15 @@ export PATH="$GOBIN:$PATH"
 
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
-# direnv
-eval "$(direnv hook zsh)"
-
 # curl installed by brew
 export PATH="$(brew --prefix)/opt/curl/bin:$PATH"
-
-
-. "$HOME/.local/bin/env"
 
 # Shopify Hydrogen alias to local projects
 alias h2='$(npm prefix -s)/node_modules/.bin/shopify hydrogen'
 
 # 1Password
 eval "$(op completion zsh)"; compdef _op op
-eval "$(uv generate-shell-completion zsh)"
 
-# mise
+# mise (installed via https://mise.run to ~/.local/bin)
+export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
