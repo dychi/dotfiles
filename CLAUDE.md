@@ -21,7 +21,7 @@ macOS 向けの個人 dotfiles。**PC を買い替えたときに、同じ環境
 
 ## 構成
 
-- `.zshrc` / `.vimrc` / `.tmux.conf` → `setup.sh` で `$HOME` にリンク
+- `.zshenv` / `.zshrc` / `.vimrc` / `.tmux.conf` → `setup.sh` で `$HOME` にリンク
 - `herdr/config.toml` → `setup.sh` で `~/.config/herdr/` にリンク
 - `starship.toml` → `setup.sh` で `~/.config/starship.toml` にリンク
 - `zsh/` → `.zshrc` から `source`（エイリアス、プラグイン、関数）

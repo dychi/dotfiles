@@ -11,7 +11,7 @@
 - **ターミナルマルチプレクサ**: tmux
 - **履歴検索**: peco（`Ctrl-R`）
 - **ターミナルワークスペース**: herdr
-- **便利ツール**: bat, direnv, 1Password CLI
+- **便利ツール**: bat, 1Password CLI
 
 ## 前提条件
 
@@ -22,13 +22,13 @@ Homebrew で必要なツールを入れます。
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # 必須ツール
-brew install zsh vim tmux starship direnv peco bat 1password-cli herdr
+brew install zsh vim tmux starship peco bat 1password-cli herdr
 
 # mise（公式インストーラ。~/.local/bin/mise に入る。更新は `mise self-update`）
 curl https://mise.run | sh
 ```
 
-`~/.local/bin` が PATH に入っていることを確認してください（`.zshrc` が `. "$HOME/.local/bin/env"` を読み込みます）。
+`~/.local/bin` と `/opt/homebrew/bin` は `.zshenv` で PATH に追加されます。`.zshenv` は非対話シェル（別マシンから SSH でコマンドを実行する場合など）でも読み込まれるため、リモートからも mise などのツールが見つかります。
 
 ## セットアップ手順
 
@@ -47,7 +47,7 @@ cd ~/dotfiles
 ./setup.sh
 ```
 
-`.zshrc` / `.vimrc` / `.tmux.conf` が `$HOME` に、`herdr/config.toml` が `~/.config/herdr/config.toml` に、`starship.toml` が `~/.config/starship.toml` にリンクされます。同名ファイルが既にある場合は先に退避してください（herdr は初回起動時に設定を生成することがあります）。
+`.zshenv` / `.zshrc` / `.vimrc` / `.tmux.conf` が `$HOME` に、`herdr/config.toml` が `~/.config/herdr/config.toml` に、`starship.toml` が `~/.config/starship.toml` にリンクされます。同名ファイルが既にある場合は先に退避してください（herdr は初回起動時に設定を生成することがあります）。
 
 herdr の設定を変更したら、herdr 内で `prefix+r`（`reload_config`）か `herdr server reload-config` で再読み込みできます。検証は `herdr config check` で行えます。
 
@@ -134,6 +134,7 @@ prefix は Emacs / readline の `Ctrl-a` / `Ctrl-b` と競合しないよう `Ct
 
 ```
 dotfiles/
+├── .zshenv             # 全 zsh で読まれる PATH 設定（非対話 SSH 用）
 ├── .zshrc              # zsh のエントリポイント
 ├── .vimrc              # vim 設定
 ├── .tmux.conf          # tmux 設定
@@ -208,7 +209,7 @@ echo $HISTFILE
 # → 空ならこのセッションの履歴が保存されない
 ```
 
-`.zshrc` に以下が無ければ追加してください（このリポジトリでは `HISTSIZE` / `SAVEHIST` のみ設定されているため、`HISTFILE` を別途指定することを推奨）。
+このリポジトリの `.zshrc` では以下を設定しています。古い `.zshrc` を使っている場合は追加してください。
 
 ```sh
 export HISTFILE=~/.zsh_history

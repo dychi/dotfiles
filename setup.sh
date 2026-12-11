@@ -1,5 +1,5 @@
 
-DOT_FILES=(.zshrc .vimrc .tmux.conf)
+DOT_FILES=(.zshenv .zshrc .vimrc .tmux.conf)
 
 for file in ${DOT_FILES[@]}
 do
