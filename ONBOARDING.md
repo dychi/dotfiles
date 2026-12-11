@@ -7,7 +7,7 @@
 - **シェル**: zsh
 - **プロンプト**: starship
 - **プラグインマネージャ**: zinit（初回起動時に自動インストール）
-- **バージョン管理**: mise（Go / Node / pnpm）。python・ruby・terraform などは移行途中のため asdf が担当
+- **バージョン管理**: mise（Go / Node / pnpm）
 - **ターミナルマルチプレクサ**: tmux
 - **履歴検索**: peco（`Ctrl-R`）
 - **ターミナルワークスペース**: herdr
@@ -22,7 +22,7 @@ Homebrew で必要なツールを入れます。
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # 必須ツール
-brew install zsh vim tmux starship asdf direnv peco bat 1password-cli herdr
+brew install zsh vim tmux starship direnv peco bat 1password-cli herdr
 
 # mise（公式インストーラ。~/.local/bin/mise に入る。更新は `mise self-update`）
 curl https://mise.run | sh
@@ -67,7 +67,7 @@ mise use --global go@1.23.4
 mise doctor   # "No problems found" になること
 ```
 
-`~/.config/mise/config.toml` はこのリポジトリの管理外です。`disable_tools` に asdf 担当のツール（python, ruby, terraform など）を入れておくと、mise と衝突しません。
+`~/.config/mise/config.toml` はこのリポジトリの管理外です。mise で管理しないツールがある場合は、`disable_tools` に入れておきます。
 
 ### 5. zsh をログインシェルにして起動し直す
 
