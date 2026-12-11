@@ -11,7 +11,7 @@ macOS 向けの個人 dotfiles。**PC を買い替えたときに、同じ環境
 | 設定ファイルの追加・削除・移動（`$HOME` や `~/.config` へのリンクが要るもの） | `setup.sh` と `ONBOARDING.md` の「セットアップ手順」「ディレクトリ構成」 |
 | 使うツールの追加・削除（`brew install` が要るもの） | `ONBOARDING.md` の「概要」と「前提条件」の `brew install` |
 | キーバインド・エイリアス・prefix などユーザーが覚える操作の変更 | `ONBOARDING.md` の「主な機能」 |
-| 手動手順が増える設定（プラグイン導入、権限設定、`asdf` など） | `ONBOARDING.md` の「セットアップ手順」 |
+| 手動手順が増える設定（プラグイン導入、権限設定、`mise` など） | `ONBOARDING.md` の「セットアップ手順」 |
 | よくある不具合の解決策が分かった | `ONBOARDING.md` の Q&A |
 
 完了前に、次を確認してください。

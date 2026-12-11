@@ -48,9 +48,6 @@ source "$DOTFILES_PATH/zsh/functions.zsh"
 # starship
 eval "$(starship init zsh)"
 
-# asdf
-. $(brew --prefix asdf)/libexec/asdf.sh
-
 #入力補完
 # zsh-completions
 # if type brew &>/dev/null; then
@@ -63,7 +60,7 @@ eval "$(starship init zsh)"
 if type brew &>/dev/null
 then
   FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
-  fpath=(~/.zsh/completion $fpath)
+  fpath=(~/.zsh/completion $HOME/.local/share/zsh/site-functions $fpath)
 
   ## 補完で小文字でも大文字にマッチさせる
   zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
@@ -80,10 +77,6 @@ fi
 # export PATH="$GOENV_ROOT/bin:$PATH"
 # eval "$(goenv init -)"
 # export PATH="$PATH:$GOPATH/bin"
-# asdfで管理しているすべてのバージョンのパスを通す
-# for version in $(ls ~/.asdf/installs/golang); do
-#     export PATH=$PATH:~/.asdf/installs/golang/$version/go/bin
-# done
 # GOPATH
 # export GOPATH=$(go env GOPATH)
 # export PATH=$PATH:$GOPATH/bin
